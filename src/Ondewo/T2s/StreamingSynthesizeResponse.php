@@ -66,6 +66,28 @@ class StreamingSynthesizeResponse extends \Google\Protobuf\Internal\Message
      * Generated from protobuf field <code>float sample_rate = 8;</code>
      */
     protected $sample_rate = 0.0;
+    /**
+     * Optional. Unicode code point offset into StreamingSynthesizeRequest.text (the text exactly as received,
+     * markup included) where the text this response's audio speaks starts. Unset when the server could not
+     * align it. Code points, not UTF-16 code units: a JavaScript client must convert.
+     *
+     * Generated from protobuf field <code>optional int32 text_start_char = 9;</code>
+     */
+    protected $text_start_char = null;
+    /**
+     * Optional. Exclusive end offset of the spoken text, same unit and same text as text_start_char.
+     * Set if and only if text_start_char is set.
+     *
+     * Generated from protobuf field <code>optional int32 text_end_char = 10;</code>
+     */
+    protected $text_end_char = null;
+    /**
+     * Optional. Timing of every word spoken in this response's audio, in playback order. Empty when the voice
+     * reports no durations (cloud voices, a model exported without durations, a cache hit).
+     *
+     * Generated from protobuf field <code>repeated .ondewo.t2s.WordTiming word_timings = 11;</code>
+     */
+    private $word_timings;
 
     /**
      * Constructor.
@@ -89,6 +111,16 @@ class StreamingSynthesizeResponse extends \Google\Protobuf\Internal\Message
      *           Optional. Normalized text.
      *     @type float $sample_rate
      *           Optional. Sampling rate of the generated audio, in Hertz (Hz).
+     *     @type int $text_start_char
+     *           Optional. Unicode code point offset into StreamingSynthesizeRequest.text (the text exactly as received,
+     *           markup included) where the text this response's audio speaks starts. Unset when the server could not
+     *           align it. Code points, not UTF-16 code units: a JavaScript client must convert.
+     *     @type int $text_end_char
+     *           Optional. Exclusive end offset of the spoken text, same unit and same text as text_start_char.
+     *           Set if and only if text_start_char is set.
+     *     @type \Ondewo\T2s\WordTiming[] $word_timings
+     *           Optional. Timing of every word spoken in this response's audio, in playback order. Empty when the voice
+     *           reports no durations (cloud voices, a model exported without durations, a cache hit).
      * }
      */
     public function __construct($data = NULL) {
@@ -306,6 +338,112 @@ class StreamingSynthesizeResponse extends \Google\Protobuf\Internal\Message
     public function setSampleRate(float $var)
     {
         $this->sample_rate = $var;
+
+        return $this;
+    }
+
+    /**
+     * Optional. Unicode code point offset into StreamingSynthesizeRequest.text (the text exactly as received,
+     * markup included) where the text this response's audio speaks starts. Unset when the server could not
+     * align it. Code points, not UTF-16 code units: a JavaScript client must convert.
+     *
+     * Generated from protobuf field <code>optional int32 text_start_char = 9;</code>
+     * @return int
+     */
+    public function getTextStartChar()
+    {
+        return isset($this->text_start_char) ? $this->text_start_char : 0;
+    }
+
+    public function hasTextStartChar()
+    {
+        return isset($this->text_start_char);
+    }
+
+    public function clearTextStartChar()
+    {
+        unset($this->text_start_char);
+    }
+
+    /**
+     * Optional. Unicode code point offset into StreamingSynthesizeRequest.text (the text exactly as received,
+     * markup included) where the text this response's audio speaks starts. Unset when the server could not
+     * align it. Code points, not UTF-16 code units: a JavaScript client must convert.
+     *
+     * Generated from protobuf field <code>optional int32 text_start_char = 9;</code>
+     * @param int $var
+     * @return $this
+     */
+    public function setTextStartChar(int $var)
+    {
+        GPBUtil::checkInt32($var);
+        $this->text_start_char = $var;
+
+        return $this;
+    }
+
+    /**
+     * Optional. Exclusive end offset of the spoken text, same unit and same text as text_start_char.
+     * Set if and only if text_start_char is set.
+     *
+     * Generated from protobuf field <code>optional int32 text_end_char = 10;</code>
+     * @return int
+     */
+    public function getTextEndChar()
+    {
+        return isset($this->text_end_char) ? $this->text_end_char : 0;
+    }
+
+    public function hasTextEndChar()
+    {
+        return isset($this->text_end_char);
+    }
+
+    public function clearTextEndChar()
+    {
+        unset($this->text_end_char);
+    }
+
+    /**
+     * Optional. Exclusive end offset of the spoken text, same unit and same text as text_start_char.
+     * Set if and only if text_start_char is set.
+     *
+     * Generated from protobuf field <code>optional int32 text_end_char = 10;</code>
+     * @param int $var
+     * @return $this
+     */
+    public function setTextEndChar(int $var)
+    {
+        GPBUtil::checkInt32($var);
+        $this->text_end_char = $var;
+
+        return $this;
+    }
+
+    /**
+     * Optional. Timing of every word spoken in this response's audio, in playback order. Empty when the voice
+     * reports no durations (cloud voices, a model exported without durations, a cache hit).
+     *
+     * Generated from protobuf field <code>repeated .ondewo.t2s.WordTiming word_timings = 11;</code>
+     * @return RepeatedField<\Ondewo\T2s\WordTiming>
+     */
+    public function getWordTimings()
+    {
+        return $this->word_timings;
+    }
+
+    /**
+     * Optional. Timing of every word spoken in this response's audio, in playback order. Empty when the voice
+     * reports no durations (cloud voices, a model exported without durations, a cache hit).
+     *
+     * Generated from protobuf field <code>repeated .ondewo.t2s.WordTiming word_timings = 11;</code>
+     * @param \Ondewo\T2s\WordTiming[] $var
+     * @return $this
+     */
+    public function setWordTimings(array|RepeatedField $var)
+    {
+        $arr = GPBUtil::checkRepeatedField($var, \Google\Protobuf\Internal\GPBType::MESSAGE, \Ondewo\T2s\WordTiming::class);
+        $this->word_timings = $arr;
 
         return $this;
     }

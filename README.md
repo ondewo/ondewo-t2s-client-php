@@ -70,7 +70,7 @@ The client version tracks the ONDEWO T2S API in major and minor version, so pin 
 matches the server you talk to:
 
 ```bash
-composer require ondewo/t2s-client-php:^6.6
+composer require ondewo/t2s-client-php:^6.8
 ```
 
 or, in `composer.json`:
@@ -78,7 +78,7 @@ or, in `composer.json`:
 ```json
 {
   "require": {
-    "ondewo/t2s-client-php": "^6.6"
+    "ondewo/t2s-client-php": "^6.8"
   }
 }
 ```
@@ -127,7 +127,7 @@ working tree.
 ```
 .
 ├── ondewo-t2s-api          <----- submodule: the .proto definitions (ondewo/ = the services, google/ = imports)
-├── ondewo-proto-compiler   <----- submodule: the compiler images, pinned to tags/5.15.1
+├── ondewo-proto-compiler   <----- submodule: the compiler images, pinned to tags/5.17.0
 ├── auth                    <----- HAND-WRITTEN sources (ClientConfig: TLS / mutual TLS / Keycloak, bearer token, Keycloak token provider)
 ├── src                     <----- GENERATED stubs, committed - compiler-owned, wiped on every generation run
 │   ├── GPBMetadata         <----- descriptor bootstrap, one class per .proto
